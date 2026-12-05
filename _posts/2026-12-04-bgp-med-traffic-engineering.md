@@ -15,7 +15,11 @@ This is where the Multi-Exit Discriminator (MED) attribute comes into play.
 
 ## The Scenario
 
-A customer router establishes two eBGP sessions with the same ISP autonomous system (AS). The customer advertises the same prefix over both connections. The objective is to have inbound traffic traverse the primary link under normal conditions while maintaining the secondary link as a backup.
+![BGP MED topology showing redundant eBGP links between ISP AS 100 and customer AS 200]({{ '/images/BGP%20MED%20Redundant%20ISP%20Links%20Infographic.png' | relative_url }})
+
+*Figure 1: Redundant customer-to-ISP links, with MED 100 on the primary path and MED 200 on the secondary path.*
+
+The customer router (CUST-CE01, AS 200) establishes two eBGP sessions with ISP A (AS 100), through ISP-PE01 and ISP-PE02. The primary transit network is `198.51.100.0/31`, and the secondary transit network is `198.51.100.2/31`. Within the ISP, OSPF provides internal reachability and iBGP distributes BGP routes. The customer advertises the same prefix over both connections. The objective is to have inbound traffic traverse the primary link under normal conditions while maintaining the secondary link as a backup.
 
 Rather than withdrawing the prefix from the secondary session, we can advertise it over both sessions with different MED values.
 
@@ -33,8 +37,8 @@ For illustration, consider the following values:
 
 | Connection | Advertised prefix | MED | Intended role |
 | --- | --- | --- | --- |
-| Primary | 192.0.2.0/24 | 100 | Preferred |
-| Secondary | 192.0.2.0/24 | 200 | Backup |
+| Primary | 203.0.113.0/24 | 100 | Preferred |
+| Secondary | 203.0.113.0/24 | 200 | Backup |
 
 The prefix and MED values above are examples rather than production configuration details.
 
