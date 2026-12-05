@@ -1,6 +1,15 @@
 ---
 layout: single
 title: "Automating DNS Record Changes using Cloudflare API"
+categories:
+  - Networking
+tags:
+  - DNS
+  - Cloudflare
+  - Automation
+  - Bash
+  - API
+  - Dynamic DNS
 ---
 
 
